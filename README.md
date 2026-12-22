@@ -6,22 +6,26 @@ same colors and logo as the [docs](https://docs.getraven.net).
 
 | Page | File | What it shows |
 | :--- | :--- | :--- |
-| Home | `index.html` | What Raven is, features, setup steps, and a theme preview |
-| Plugins | `plugins.html` | All 68 bundled plugins, with search and filters |
+| Home | `index.html` | What Raven does, plugins, themes, and install steps |
+| Plugins | `plugins.html` | Every bundled plugin in a table, with search and filters |
 | Themes | `themes.html` | Downloadable `.theme.css` themes and install steps |
 
 ## Files
 
 ```text
 index.html, plugins.html, themes.html   Pages (clean URLs: /, /plugins, /themes)
-assets/styles.css                       Site theme (dark #07050E and light)
+assets/styles.css                       Site design (dark #07050E and light)
 assets/site.js                          Theme toggle, search, filters, copy URL
 assets/plugins.js                       Bundled plugin data (from docs plugin-list)
 assets/themes.js                        Themes shown on the Themes page
 assets/logo-*.svg, raven.png, favicon.svg
 themes/*.theme.css                      Theme files users download or import by URL
-vercel.json                             Vercel config (clean URLs, cache headers)
+vercel.json                             Vercel config (clean URLs)
 ```
+
+The version on the page comes from the latest GitHub release of
+`ravenwo/raven` (`assets/site.js`). The plugin counts come from
+`assets/plugins.js`. The text in the HTML is only the fallback.
 
 ## Deploy on Vercel
 
@@ -31,6 +35,10 @@ vercel.json                             Vercel config (clean URLs, cache headers
 3. Keep the framework preset on **Other**. There is no build command and no
    output directory to set; Vercel serves the repository root.
 4. Click **Deploy**. Every later push to `main` deploys by itself.
+
+Check `/plugins` and `/themes` on the deployed site after the first deploy.
+Both are clean URLs that Vercel maps from `plugins.html` and `themes.html`
+through `vercel.json`.
 
 ## Preview locally
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raven — a native runtime for Discord Phoenix</title>
-  <meta name="description" content="Raven adds a native runtime to Discord Phoenix: WebAssembly plugins, custom CSS themes, Raven Settings, and a self-contained Windows installer.">
+  <meta name="description" content="Raven adds WebAssembly plugins, CSS themes, and a settings window to Discord Phoenix. It runs inside Discord and does not change Discord's files on disk.">
   <meta name="theme-color" content="#07050E">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -36,7 +36,7 @@
         <a href="https://github.com/ravenwo/raven">GitHub</a>
       </nav>
       <div class="header-actions">
-        <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Color theme">
+        <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
@@ -47,167 +47,203 @@
 
   <main id="main">
     <section class="hero">
-      <div class="wrap">
-        <img class="hero-mark" src="/assets/raven.png" alt="" width="96" height="96">
-        <span class="hero-badge"><span class="dot"></span> v0.3.5 · Built for Discord Phoenix</span>
-        <h1>Your Discord, with a <span class="grad">native runtime</span></h1>
-        <p class="hero-lead">Raven adds a native runtime to Discord Phoenix. It brings sandboxed WebAssembly plugins, custom CSS themes, the Raven Settings window inside Discord, and a self-contained Windows installer. It does not change Discord's files on disk.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/ravenwo/raven/releases/latest">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
-            Download for Windows
-          </a>
-          <a class="btn btn-ghost" href="https://docs.getraven.net/quickstart">Read the quickstart</a>
-          <a class="btn btn-ghost" href="/themes">Browse themes</a>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span data-raven-version>v0.3.5</span> · Discord Phoenix for Windows</p>
+          <h1>A native runtime for Discord Phoenix</h1>
+          <p class="lead">Raven adds sandboxed WebAssembly plugins, CSS themes, and a settings window to Discord Phoenix. It runs inside Discord and does not change Discord's files on disk.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/ravenwo/raven/releases/latest">Download for Windows</a>
+            <a class="btn btn-ghost" href="https://docs.getraven.net/quickstart">Install guide</a>
+          </div>
+          <p class="hero-meta">Windows 10 or 11 (x64) · no administrator rights<br><span data-plugin-count>68</span> bundled plugins · themes · updater</p>
         </div>
-        <p class="hero-note">Windows 10 or 11 (x64) · Discord Phoenix · No administrator rights needed</p>
 
-        <div class="stats">
-          <div class="stat"><strong>68</strong><span>Bundled plugins</span></div>
-          <div class="stat"><strong>5</strong><span>Raven Settings tabs</span></div>
-          <div class="stat"><strong>Rust</strong><span>Native Phoenix runtime</span></div>
-          <div class="stat"><strong>Wasm</strong><span>Sandboxed plugins</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Features</span>
-          <h2>Everything in one window inside Discord</h2>
-          <p>Raven runs inside Discord Phoenix and gives you one place to manage its plugins, themes, catalog, and updates.</p>
-        </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
-            <h3>Native runtime</h3>
-            <p><code>raven_loader.dll</code> hooks into Discord Phoenix when it starts. Raven does not patch Phoenix executables on disk.</p>
-          </article>
-          <article class="card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3h5v4a1 1 0 0 1-1 1h-4v5H9v-5H4V7z"/></svg></span>
-            <h3>WebAssembly plugins</h3>
-            <p>Sandboxed plugins built for <code>wasm32-wasip1</code> with a typed WIT interface. Turn each one on or off in Raven Settings.</p>
-          </article>
-          <article class="card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-            <h3>Plugin catalog</h3>
-            <p>Browse plugins from the catalog, install them with one click, and update them without running the installer again.</p>
-          </article>
-          <article class="card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-4.4-4-7.4-9-7.4z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg></span>
-            <h3>Themes</h3>
-            <p>Load <code>.theme.css</code> themes from the Themes tab: color tokens, element rules, fonts, and theme parameters.</p>
-          </article>
-          <article class="card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
-            <h3>Raven Settings</h3>
-            <p>General, Plugins, Themes, Plugin Catalog, and Updater tabs live in a native window inside Discord Phoenix.</p>
-          </article>
-          <article class="card">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span>
-            <h3>Installer and updates</h3>
-            <p><code>RavenInstaller.exe</code> installs, updates, repairs, or removes Raven. The Updater tab checks for new Raven and plugin versions.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="start">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Get started</span>
-          <h2>Running in three steps</h2>
-          <p>Raven installs for your Windows user and starts with Discord Phoenix.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Download the installer</h3>
-            <p>Get <code>RavenInstaller.exe</code> from the <a href="https://github.com/ravenwo/raven/releases/latest">latest release</a>.</p>
-          </li>
-          <li>
-            <h3>Run it and click Install</h3>
-            <p>The installer finds your Discord Phoenix installation and adds Raven to it.</p>
-          </li>
-          <li>
-            <h3>Open Raven Settings</h3>
-            <p>In Discord, open <strong>User Settings</strong> and select <strong>Raven Settings</strong> to pick plugins, themes, and updates.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="themes">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Themes</span>
-          <h2>Pick a theme and make Discord yours</h2>
-          <p>Download a <code>.theme.css</code> file or copy its URL, then import it in <strong>Raven Settings → Themes</strong>.</p>
-        </div>
-        <div class="theme-grid" id="theme-teaser"></div>
-        <p style="margin-top: 22px"><a href="/themes">See all themes and how to install them →</a></p>
+        <figure class="hero-art">
+          <div class="app-window" aria-hidden="true">
+            <div class="app-top">
+              <div class="app-id">
+                <img src="/assets/raven.png" alt="" width="30" height="30">
+                <div>
+                  <strong>Raven</strong>
+                  <span class="app-sub"><span data-raven-version>v0.3.5</span> · <span data-plugin-on>63</span> of <span data-plugin-count>68</span> plugins on</span>
+                </div>
+              </div>
+              <span class="app-btn">Check for updates</span>
+            </div>
+            <div class="app-tabs">
+              <span>Raven</span>
+              <span class="is-active">Plugins</span>
+              <span>Themes</span>
+              <span>Plugin Catalog</span>
+              <span>Updater</span>
+            </div>
+            <ul class="app-rows">
+              <li>
+                <div><code>always-expand-roles</code><p>Always expands the role list in profile popouts</p></div>
+                <span class="switch is-on"></span>
+              </li>
+              <li>
+                <div><code>clear-urls</code><p>Removes tracking parameters from links you send and receive</p></div>
+                <span class="switch is-on"></span>
+              </li>
+              <li>
+                <div><code>dearrow</code><p>Replaces YouTube titles and thumbnails in embeds using DeArrow</p></div>
+                <span class="switch is-on"></span>
+              </li>
+              <li>
+                <div><code>discord-rpc</code><p>Shows an activity of your own on your profile, with text, pictures and buttons</p></div>
+                <span class="switch"></span>
+              </li>
+            </ul>
+          </div>
+          <figcaption>Raven Settings, inside Discord Phoenix</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <div class="cta">
-          <div>
-            <h2>68 plugins, one switch each</h2>
-            <p>Search the bundled plugins by name, platform, or what they do. Open the docs for the full plugin list and guides.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="/plugins">Browse plugins</a>
-            <a class="btn btn-ghost" href="https://docs.getraven.net/plugins">Plugin docs</a>
-          </div>
+        <div class="section-head">
+          <p class="kicker">overview</p>
+          <h2>What Raven does</h2>
         </div>
+        <ol class="rows">
+          <li>
+            <span class="row-num">01</span>
+            <div>
+              <h3>Hooks into Discord Phoenix</h3>
+              <p><code>raven_loader.dll</code> loads when Discord Phoenix starts. Raven does not patch Phoenix executables on disk, and the older Electron-based client is not touched.</p>
+            </div>
+          </li>
+          <li>
+            <span class="row-num">02</span>
+            <div>
+              <h3>Runs WebAssembly plugins</h3>
+              <p><span data-plugin-count>68</span> plugins ship with Raven, each in a sandbox with declared permissions. Turn a plugin on or off, change its settings, or install more from the Plugin Catalog.</p>
+            </div>
+          </li>
+          <li>
+            <span class="row-num">03</span>
+            <div>
+              <h3>Themes as plain CSS files</h3>
+              <p>A theme is one <code>.theme.css</code> file: color tokens, fonts, parameters, and element rules. Import it with <strong>+ File</strong> or <strong>+ URL</strong> in the Themes tab.</p>
+            </div>
+          </li>
+          <li>
+            <span class="row-num">04</span>
+            <div>
+              <h3>Updates without the installer</h3>
+              <p>The Updater tab checks for new Raven builds and plugin updates and applies them. <code>RavenInstaller.exe</code> installs, updates, repairs, or removes Raven.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <article class="panel">
+          <p class="kicker">plugins</p>
+          <h3>Bundled plugins</h3>
+          <p>Raven starts with <span data-plugin-on>63</span> of its <span data-plugin-count>68</span> bundled plugins on. Each plugin has a switch and its own settings in Raven Settings.</p>
+          <ul class="tag-list">
+            <li>dearrow</li>
+            <li>clear-urls</li>
+            <li>discord-rpc</li>
+            <li>global-badges</li>
+            <li>translate</li>
+            <li>member-count</li>
+            <li>call-timer</li>
+            <li>spotify-tweaks</li>
+            <li>text-replace</li>
+            <li>voice-indicator</li>
+          </ul>
+          <a class="panel-link" href="/plugins">See all plugins →</a>
+        </article>
+
+        <article class="panel">
+          <p class="kicker">themes</p>
+          <h3>Themes</h3>
+          <p>Three themes are ready to download. Import one in <strong>Raven Settings → Themes</strong>, or copy its URL and use <strong>+ URL</strong>.</p>
+          <ul class="theme-list">
+            <li>
+              <span class="swatch" style="background: linear-gradient(180deg, #140e24 0 34%, #1d1433 34% 67%, #a020fc 67%)"></span>
+              <span class="theme-name">Amethyst</span>
+              <span class="theme-meta">dark</span>
+            </li>
+            <li>
+              <span class="swatch" style="background: linear-gradient(180deg, #121419 0 34%, #1d2027 34% 67%, #4c8dff 67%)"></span>
+              <span class="theme-name">Midnight</span>
+              <span class="theme-meta">dark</span>
+            </li>
+            <li>
+              <span class="swatch" style="background: linear-gradient(180deg, #f5f2fb 0 34%, #ffffff 34% 67%, #7a12d9 67%)"></span>
+              <span class="theme-name">Daybreak</span>
+              <span class="theme-meta">light</span>
+            </li>
+          </ul>
+          <a class="panel-link" href="/themes">Browse themes →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">install</p>
+          <h2>Install Raven</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="row-num">1</span>
+            <div>
+              <h3>Download the installer</h3>
+              <p>Get <code>RavenInstaller.exe</code> from the <a href="https://github.com/ravenwo/raven/releases/latest">latest release</a>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="row-num">2</span>
+            <div>
+              <h3>Run it and click Install</h3>
+              <p>The installer finds Discord Phoenix for your Windows user and installs Raven without administrator rights.</p>
+            </div>
+          </li>
+          <li>
+            <span class="row-num">3</span>
+            <div>
+              <h3>Open Raven Settings</h3>
+              <p>In Discord, open <strong>User Settings → Raven Settings</strong>. <a href="https://docs.getraven.net/quickstart">Install guide</a></p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <img class="logo-dark" src="/assets/logo-dark.svg" alt="Raven" width="116" height="28">
-          <img class="logo-light" src="/assets/logo-light.svg" alt="Raven" width="116" height="28">
-          <p>A native runtime for Discord Phoenix: plugins, themes, and settings in one window.</p>
-        </div>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h4>Site</h4>
-            <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/plugins">Plugins</a></li>
-              <li><a href="/themes">Themes</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Docs</h4>
-            <ul>
-              <li><a href="https://docs.getraven.net/quickstart">Install Raven</a></li>
-              <li><a href="https://docs.getraven.net/plugin-list">Bundled plugins</a></li>
-              <li><a href="https://docs.getraven.net/themes">Write a theme</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Community</h4>
-            <ul>
-              <li><a href="https://github.com/ravenwo/raven">GitHub</a></li>
-              <li><a href="https://github.com/ravenwo/raven/releases">Releases</a></li>
-              <li><a href="https://discord.gg/m6NyWQkaSc">Raven Discord</a></li>
-            </ul>
-          </div>
-        </div>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="logo-dark" src="/assets/logo-dark.svg" alt="Raven" width="116" height="28">
+        <img class="logo-light" src="/assets/logo-light.svg" alt="Raven" width="116" height="28">
+        <p>Raven is a native runtime for Discord Phoenix, built in Rust. Licensed under EUPL-1.2. Not affiliated with Discord Inc.</p>
       </div>
-      <div class="footer-base">
-        <span>© 2026 Raven contributors · EUPL-1.2</span>
-        <span>Not affiliated with Discord Inc.</span>
-      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://docs.getraven.net">Docs</a>
+        <a href="https://docs.getraven.net/quickstart">Install</a>
+        <a href="https://github.com/ravenwo/raven/releases">Releases</a>
+        <a href="https://github.com/ravenwo/raven">GitHub</a>
+        <a href="https://discord.gg/m6NyWQkaSc">Discord</a>
+        <a href="https://github.com/ravenwo/website">Website source</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Raven contributors</span>
+      <span>EUPL-1.2</span>
     </div>
   </footer>
 
-  <script src="/assets/themes.js"></script>
+  <script src="/assets/plugins.js"></script>
   <script src="/assets/site.js"></script>
 </body>
 </html>
