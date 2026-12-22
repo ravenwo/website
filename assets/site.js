@@ -100,10 +100,13 @@
   // Counts from the bundled plugin data, so they match the list.
 
   var plugins = Array.isArray(window.RAVEN_PLUGINS) ? window.RAVEN_PLUGINS : null;
+  var onCount = 0;
+  var offCount = 0;
   if (plugins) {
-    var onCount = plugins.filter(function (plugin) {
+    onCount = plugins.filter(function (plugin) {
       return plugin.default === "On";
     }).length;
+    offCount = plugins.length - onCount;
     $all("[data-plugin-count]").forEach(function (node) {
       node.textContent = String(plugins.length);
     });
@@ -121,9 +124,6 @@
     var searchEl = $("#plugin-search");
     var kindChips = $all("[data-filter-kind]");
     var platformEl = $("#plugin-platform");
-    var offCount = plugins.length - plugins.filter(function (plugin) {
-      return plugin.default === "On";
-    }).length;
     var platforms = [];
     plugins.forEach(function (plugin) {
       if (platforms.indexOf(plugin.platform) === -1) platforms.push(plugin.platform);
@@ -169,7 +169,7 @@
       }
       if (countEl) {
         countEl.textContent =
-          "Showing " + shown.length + " of " + plugins.length + " plugins (" + (plugins.length - offCount) + " on by default, " + offCount + " off by default)";
+          "Showing " + shown.length + " of " + plugins.length + " plugins (" + onCount + " on by default, " + offCount + " off by default)";
       }
     };
 
@@ -242,8 +242,33 @@
     });
   }
 
+  // Theme count and the theme list on the home page, from the same data.
+
+  var themes = Array.isArray(window.RAVEN_THEMES) ? window.RAVEN_THEMES : null;
+  if (themes) {
+    $all("[data-theme-count]").forEach(function (node) {
+      node.textContent = String(themes.length);
+    });
+    var themeList = $("#theme-list");
+    if (themeList) {
+      themeList.innerHTML = themes
+        .map(function (theme) {
+          var c = theme.colors;
+          var swatch = "linear-gradient(180deg, " + c.side + " 0 34%, " + c.card + " 34% 67%, " + c.accent + " 67%)";
+          return (
+            "<li>" +
+            '<span class="swatch" style="background: ' + esc(swatch) + '"></span>' +
+            '<span class="theme-name">' + esc(theme.name) + "</span>" +
+            '<span class="theme-meta">' + esc(theme.mode) + "</span>" +
+            "</li>"
+          );
+        })
+        .join("");
+    }
+  }
+
   var themeGrid = $("#theme-grid");
-  if (themeGrid && Array.isArray(window.RAVEN_THEMES)) {
+  if (themeGrid && themes) {
     themeGrid.innerHTML = window.RAVEN_THEMES.map(function (theme) {
       var url = RAW_BASE + theme.file;
       return (

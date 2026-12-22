@@ -48,7 +48,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="hero-copy">
+        <div>
           <p class="kicker"><span data-raven-version>v0.3.5</span> · Discord Phoenix for Windows</p>
           <h1>A native runtime for Discord Phoenix</h1>
           <p class="lead">Raven adds sandboxed WebAssembly plugins, CSS themes, and a settings window to Discord Phoenix. It runs inside Discord and does not change Discord's files on disk.</p>
@@ -69,7 +69,7 @@
                   <span class="app-sub"><span data-raven-version>v0.3.5</span> · <span data-plugin-on>63</span> of <span data-plugin-count>68</span> plugins on</span>
                 </div>
               </div>
-              <span class="app-btn">Check for updates</span>
+              <span class="app-btn">Reload All</span>
             </div>
             <div class="app-tabs">
               <span>Raven</span>
@@ -97,7 +97,7 @@
               </li>
             </ul>
           </div>
-          <figcaption>Raven Settings, inside Discord Phoenix</figcaption>
+          <figcaption>An illustration of Raven Settings, inside Discord Phoenix</figcaption>
         </figure>
       </div>
     </section>
@@ -165,8 +165,8 @@
         <article class="panel">
           <p class="kicker">themes</p>
           <h3>Themes</h3>
-          <p>Three themes are ready to download. Import one in <strong>Raven Settings → Themes</strong>, or copy its URL and use <strong>+ URL</strong>.</p>
-          <ul class="theme-list">
+          <p><span data-theme-count>3</span> themes are ready to download. Import one in <strong>Raven Settings → Themes</strong>, or copy its URL and use <strong>+ URL</strong>.</p>
+          <ul class="theme-list" id="theme-list">
             <li>
               <span class="swatch" style="background: linear-gradient(180deg, #140e24 0 34%, #1d1433 34% 67%, #a020fc 67%)"></span>
               <span class="theme-name">Amethyst</span>
@@ -244,6 +244,7 @@
   </footer>
 
   <script src="/assets/plugins.js"></script>
+  <script src="/assets/themes.js"></script>
   <script src="/assets/site.js"></script>
 </body>
 </html>

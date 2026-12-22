@@ -42,12 +42,9 @@ through `vercel.json`.
 
 ## Preview locally
 
-Clean URLs (`/plugins`, `/themes`) need a server that maps them to `.html`
-files; Vercel does that through `vercel.json`. For a local preview:
-
-```sh
-npx vercel dev
-```
+Clean URLs (`/plugins`, `/themes`) are mapped by Vercel through `vercel.json`.
+With a plain static file server, open `/index.html`, `/plugins.html`, and
+`/themes.html` directly.
 
 ## Add a theme
 
