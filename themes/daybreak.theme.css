@@ -1,0 +1,25 @@
+/**
+ * @name Daybreak
+ * @description A bright lavender light theme
+ * @author Raven
+ * @version 1.0.0
+ * @source https://github.com/ravenwo/website
+ * @mode light
+ **/
+
+:root, .theme-light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f2fb;
+  --bg-tertiary: #ebe5f7;
+  --bg-elevated: #ffffff;
+  --accent: #7a12d9;
+  --text-normal: #1f1633;
+  --text-muted: #62587a;
+  --border-subtle: #d9d0ee;
+}
+
+#sidebar-nav, #user-panels {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}

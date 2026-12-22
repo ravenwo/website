@@ -1,0 +1,25 @@
+/**
+ * @name Midnight
+ * @description A calm dark blue theme for late-night chats
+ * @author Raven
+ * @version 1.0.0
+ * @source https://github.com/ravenwo/website
+ * @mode dark
+ **/
+
+:root {
+  --bg-primary: #16181d;
+  --bg-secondary: #121419;
+  --bg-tertiary: #0e1014;
+  --bg-elevated: #1d2027;
+  --accent: #4c8dff;
+  --text-normal: #e6e9ef;
+  --text-muted: #9aa3b2;
+  --border-subtle: #2a2f3a;
+}
+
+#sidebar-nav, #user-panels {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}

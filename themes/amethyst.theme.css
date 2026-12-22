@@ -1,0 +1,25 @@
+/**
+ * @name Amethyst
+ * @description A deep purple theme that matches Raven's own colors
+ * @author Raven
+ * @version 1.0.0
+ * @source https://github.com/ravenwo/website
+ * @mode dark
+ **/
+
+:root {
+  --bg-primary: #0f0b1a;
+  --bg-secondary: #140e24;
+  --bg-tertiary: #0a0714;
+  --bg-elevated: #1d1433;
+  --accent: #a020fc;
+  --text-normal: #ede9fe;
+  --text-muted: #a79fc4;
+  --border-subtle: #2e2350;
+}
+
+#sidebar-nav, #user-panels {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
